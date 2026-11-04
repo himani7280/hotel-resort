@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IMG, heroVariants, faqVariant } from "@/lib/data";
+import { IMG, heroVariants, faqVariant } from "@/data/data";
 import { PageHero } from "@/components/PageHero";
 import { FaqSection } from "@/components/FaqSection";
 import { CtaNewsletter } from "@/components/CtaNewsletter";
@@ -9,7 +9,7 @@ const faqHero = heroVariants.HotelResortFaqHero1;
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Suryavana Hotel & Resort",
-  description: "Find clear answers about reservations, check-in, airport transfers, dining, and wellness rituals at Suryavana Hotel & Resort.",
+  description: "Find clear answers about reservations, check-in, airport transfers, dining, and restorative rituals at Suryavana Hotel & Resort.",
 };
 
 export default function FaqPage() {

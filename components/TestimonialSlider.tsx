@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { Testimonial } from "@/lib/data";
+import type { Testimonial } from "@/data/data";
 
 export const Stars = ({ count }: { count: number }) => (
-  <span className="whitespace-nowrap text-gold text-xs" aria-label={`${count} out of 5 stars`}>
+  <span className="whitespace-nowrap text-[#c59b4b] text-sm" aria-label={`${count} out of 5 stars`}>
     {"★".repeat(count)}
-    <span className="text-gold/30">{"★".repeat(5 - count)}</span>
+    <span className="text-[#c59b4b]/30">{"★".repeat(5 - count)}</span>
   </span>
 );
 
@@ -19,14 +19,14 @@ export const Avatar = ({ name, avatar }: { name: string; avatar?: string }) => {
         src={avatar}
         alt={name}
         onError={() => setError(true)}
-        className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-gold/40 shadow-sm"
+        className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#c59b4b]/40 shadow-sm"
         loading="lazy"
       />
     );
   }
 
   return (
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-gold to-teal font-serif text-xs font-semibold text-white ring-2 ring-gold/30">
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#c59b4b] to-[#14593f] font-(family-name:--font-heading) text-sm font-semibold text-white ring-2 ring-[#c59b4b]/30">
       {name
         .split(/[\s&]+/)
         .filter(Boolean)
@@ -39,12 +39,12 @@ export const Avatar = ({ name, avatar }: { name: string; avatar?: string }) => {
 
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
-    <div className="relative mx-2.5 flex h-[160px] w-[320px] shrink-0 flex-col justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 backdrop-blur-sm transition-all duration-300 hover:border-gold/40 hover:bg-white/8 hover:shadow-[0_0_24px_rgba(212,175,55,0.12)]">
-      <span className="pointer-events-none absolute right-3.5 top-1.5 font-serif text-4xl leading-none text-gold/20 select-none">&ldquo;</span>
+    <div className="relative mx-2 sm:mx-2.5 flex h-[155px] sm:h-[160px] w-[280px] sm:w-[320px] max-w-[calc(100vw-3rem)] shrink-0 flex-col justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 backdrop-blur-sm transition-all duration-300 hover:border-[#c59b4b]/40 hover:bg-white/8 hover:shadow-[0_0_24px_rgba(212,175,55,0.12)] overflow-hidden">
+      <span className="pointer-events-none absolute right-3.5 top-1.5 font-(family-name:--font-heading) text-4xl leading-none text-[#c59b4b]/20 select-none">&ldquo;</span>
       
       <div className="space-y-1.5 pr-5">
         <Stars count={item.rating} />
-        <blockquote className="font-serif text-[0.82rem] leading-snug text-white/90 line-clamp-3">
+        <blockquote className="font-(family-name:--font-heading) text-sm leading-snug text-white/90 line-clamp-3">
           {item.quote}
         </blockquote>
       </div>
@@ -52,8 +52,8 @@ function TestimonialCard({ item }: { item: Testimonial }) {
       <figcaption className="flex items-center gap-2.5 border-t border-white/10 pt-2.5">
         <Avatar name={item.name} avatar={item.avatar} />
         <div className="min-w-0">
-          <p className="truncate text-xs font-semibold text-white">{item.name}</p>
-          <p className="truncate text-[0.68rem] text-white/55">
+          <p className="truncate text-sm font-semibold text-white">{item.name}</p>
+          <p className="truncate text-xs sm:text-sm text-white/55">
             {item.from} &middot; {item.stay}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
   const track2 = [...row2, ...row2, ...row2];
 
   return (
-    <div className="w-full overflow-hidden space-y-3">
+    <div className="w-full max-w-full overflow-hidden space-y-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
       <style>{`
         @keyframes marquee-left {
           0%   { transform: translateX(0); }

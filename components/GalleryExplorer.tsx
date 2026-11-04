@@ -2,27 +2,101 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { VARIANTS, type GalleryItem } from "@/lib/data";
+import type { GalleryItem } from "@/data/data";
 import { Photo } from "./Photo";
 
 type GalleryExplorerProps = { items: GalleryItem[]; categories: string[] };
 
-/** Repeating span pattern gives the grid a masonry rhythm while rows stay aligned. */
-const SPANS = ["row-span-2", "", "", "col-span-2", "row-span-2", "", "", "", "row-span-2", "col-span-2", "", ""];
+/**
+ * Balanced Bento pattern for 5 items (used by individual category filters).
+ * Responsive layout with varied sizes & flush alignment on all screens:
+ * - Mobile (< lg, 2 columns):
+ *   - Row 1: Item 0 (2 cols x 1 row) -> Wide banner
+ *   - Rows 2-3: Item 1 (1 col x 2 rows) -> Tall portrait (left)
+ *               Item 2 (1 col x 1 row) -> Compact box (right top)
+ *               Item 3 (1 col x 1 row) -> Compact box (right bottom)
+ *   - Row 4: Item 4 (2 cols x 1 row) -> Wide banner
+ *   Total: 4 rows x 2 cols = 8 cells (100% flush, varied proportions, zero gaps)
+ *
+ * - Desktop (>= lg, 4 columns):
+ *   - Row 1: Item 0 (2 cols x 1 row) + Item 1 (2 cols x 1 row) = 4 cols wide
+ *   - Rows 2-3: Item 2 (1 col x 2 rows) + Item 3 (2 cols x 2 rows) + Item 4 (1 col x 2 rows) = 4 cols wide
+ *   Total: 3 rows x 4 cols = 12 cells (100% flush, varied proportions, zero gaps)
+ */
+const PATTERNS_5 = [
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1", // 0: Wide banner
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-1", // 1: Tall portrait on mobile / wide on desktop
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2", // 2: Compact box on mobile / tall portrait on desktop
+  "col-span-1 row-span-1 lg:col-span-2 lg:row-span-2", // 3: Compact box on mobile / focal hero box on desktop
+  "col-span-2 row-span-1 lg:col-span-1 lg:row-span-2", // 4: Wide banner on mobile / tall portrait on desktop
+];
 
-function getSpan(index: number, total: number) {
-  // "All" view: last image swaps its tall shape (1×2) for a wide one (2×1) so it fills the empty slot beside it
-  if (total === 25 && index === 24) return "col-span-2";
-  return SPANS[index % SPANS.length];
+/**
+ * Balanced Bento pattern for 25 items ("All" category).
+ * Both mobile (2 columns) and desktop (4 columns) maintain varied sizes and perfect alignment.
+ *
+ * Desktop layout:
+ * Every 5-item group has a wide-banner pair (Part A, 1 row) followed by a 3-item Bento (Part B, 2 rows)
+ * containing exactly ONE focal big 2x2 image (alternating Center -> Left -> Right -> Left -> Center).
+ * This guarantees that two big images NEVER appear adjacent (horizontally or vertically).
+ */
+const PATTERNS_25 = [
+  // Block 1 (0-4): Big image in Center
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-1 row-span-1 lg:col-span-2 lg:row-span-2", // 3: Big 2x2 (Center)
+  "col-span-2 row-span-1 lg:col-span-1 lg:row-span-2",
+
+  // Block 2 (5-9): Big image on Left
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-2", // 7: Big 2x2 (Left)
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-2 row-span-1 lg:col-span-1 lg:row-span-2",
+
+  // Block 3 (10-14): Big image on Right
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-2", // 14: Big 2x2 (Right)
+
+  // Block 4 (15-19): Big image on Left
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-2", // 17: Big 2x2 (Left)
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-2 row-span-1 lg:col-span-1 lg:row-span-2",
+
+  // Block 5 (20-24): Big image in Center
+  "col-span-2 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-1 row-span-1 lg:col-span-2 lg:row-span-2", // 23: Big 2x2 (Center)
+  "col-span-2 row-span-1 lg:col-span-1 lg:row-span-2",
+];
+
+function getSpanClasses(index: number, total: number) {
+  if (total === 5) {
+    return PATTERNS_5[index % PATTERNS_5.length];
+  }
+  if (total === 25) {
+    return PATTERNS_25[index % PATTERNS_25.length];
+  }
+  return PATTERNS_5[index % PATTERNS_5.length];
 }
 
 export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
   const [active, setActive] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const visible = active === "All" ? items : items.filter((item) => item.category === active);
 
   const step = useCallback(
@@ -54,7 +128,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
     <div>
       {/* ── Category filter tabs ── */}
       <div
-        className="mb-10 flex flex-wrap justify-center gap-2 sm:gap-3"
+        className="mb-8 sm:mb-10 flex flex-wrap justify-center gap-2 sm:gap-3"
         role="tablist"
         aria-label="Gallery categories"
       >
@@ -65,25 +139,25 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
             role="tab"
             aria-selected={active === category}
             onClick={() => setActive(category)}
-            className="relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors"
+            className="relative rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold transition-colors"
           >
             {active === category && (
               <motion.span
                 layoutId="gallery-pill"
-                className="absolute inset-0 rounded-full bg-forest"
+                className="absolute inset-0 rounded-full bg-[#09251b]"
               />
             )}
-            <span className={`relative ${active === category ? "text-white" : "text-forest"}`}>
+            <span className={`relative ${active === category ? "text-white" : "text-[#09251b]"}`}>
               {category}
             </span>
           </button>
         ))}
       </div>
 
-      {/* ── Masonry grid ── */}
+      {/* ── Responsive Bento Grid (Varied on Mobile & Desktop, Flush Aligned) ── */}
       <motion.div
         layout
-        className="grid auto-rows-[180px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 md:grid-cols-3 lg:grid-cols-4"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 auto-rows-[135px] sm:auto-rows-[165px] lg:auto-rows-[195px] grid-flow-dense"
       >
         <AnimatePresence mode="popLayout">
           {visible.map((item, i) => (
@@ -91,25 +165,27 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
               key={item.src}
               type="button"
               layout
-              initial={{ opacity: 0, scale: 0.8, rotateX: -20 }}
-              animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.5, delay: Math.min(i * 0.04, 0.4) }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.35, delay: Math.min(i * 0.025, 0.25) }}
               onClick={() => setOpen(i)}
               aria-label={`Open ${item.title}`}
-              className={`group relative cursor-zoom-in overflow-hidden rounded-2xl text-left ${getSpan(i, visible.length)}`}
+              className={`group relative cursor-zoom-in overflow-hidden rounded-xl sm:rounded-2xl text-left shadow-sm hover:shadow-md transition-shadow ${getSpanClasses(i, visible.length)}`}
             >
               <Photo
                 src={item.src}
                 alt={item.title}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 1024px) 25vw, 50vw"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-forest/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="absolute inset-x-0 bottom-0 translate-y-4 p-4 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold">
+              <span className="absolute inset-0 bg-gradient-to-t from-[#09251b]/85 via-[#09251b]/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <span className="absolute inset-x-0 bottom-0 translate-y-2 sm:translate-y-3 p-2.5 sm:p-4 text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="block text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#c59b4b]">
                   {item.category}
                 </span>
-                <span className="mt-1 block font-serif text-lg leading-tight">{item.title}</span>
+                <span className="mt-0.5 sm:mt-1 block font-(family-name:--font-heading) text-xs sm:text-base leading-tight line-clamp-1 sm:line-clamp-2">
+                  {item.title}
+                </span>
               </span>
             </motion.button>
           ))}
@@ -129,16 +205,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Photo viewer"
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 99999,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "#000",
-              margin: 0,
-            }}
+            className="fixed inset-0 z-[99999] m-0 flex items-center justify-center bg-black/92 backdrop-blur-md"
           >
             {/* Image + caption — stop click propagation */}
             <motion.div
@@ -148,58 +215,30 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
               exit={{ opacity: 0, scale: 0.92 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                width: "100%",
-                maxWidth: "90vw",
-                padding: "0 clamp(0.5rem, 5vw, 4.5rem)",
-              }}
+              className="flex flex-col items-center w-full max-w-[90vw] px-[clamp(0.5rem,5vw,4.5rem)]"
             >
               {/* Image wrapper */}
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "78vh",
-                }}
-              >
+              <div className="relative w-full h-[78vh]">
                 <Image
                   src={current.src}
                   alt={current.title}
                   fill
                   unoptimized
                   sizes="100vw"
-                  style={{ objectFit: "contain", borderRadius: "1rem" }}
+                  className="object-contain rounded-2xl"
                   priority
                 />
               </div>
 
               {/* Caption */}
-              <div style={{ marginTop: "1rem", textAlign: "center" }}>
-                <p
-                  style={{
-                    fontSize: "0.65rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.3em",
-                    textTransform: "uppercase",
-                    color: "#f59e0b",
-                  }}
-                >
+              <div className="mt-4 text-center">
+                <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#f59e0b]">
                   {current.category}
                 </p>
-                <p
-                  style={{
-                    marginTop: "0.25rem",
-                    fontSize: "1.15rem",
-                    color: "#fff",
-                    fontFamily: "inherit",
-                  }}
-                >
+                <p className="mt-1 text-lg text-white font-(family-name:--font-heading)">
                   {current.title}
                 </p>
-                <p style={{ marginTop: "0.25rem", fontSize: "0.72rem", color: "rgba(255,255,255,0.4)" }}>
+                <p className="mt-1 text-sm text-white/60">
                   {(open ?? 0) + 1} / {visible.length}
                 </p>
               </div>
@@ -210,26 +249,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
               type="button"
               onClick={() => setOpen(null)}
               aria-label="Close viewer"
-              style={{
-                position: "absolute",
-                top: "1.25rem",
-                right: "1.25rem",
-                zIndex: 100000,
-                width: "2.75rem",
-                height: "2.75rem",
-                borderRadius: "9999px",
-                border: "1px solid rgba(255,255,255,0.2)",
-                background: "rgba(255,255,255,0.1)",
-                color: "#fff",
-                fontSize: "1.5rem",
-                cursor: "pointer",
-                display: "grid",
-                placeItems: "center",
-                backdropFilter: "blur(8px)",
-                transition: "background 0.2s",
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#f59e0b"; (e.currentTarget as HTMLButtonElement).style.color = "#000"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.1)"; (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
+              className="absolute top-5 right-5 z-[100000] grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white text-2xl backdrop-blur-md transition-colors hover:bg-[#c59b4b] hover:text-[#09251b] cursor-pointer"
             >
               ×
             </button>
@@ -239,27 +259,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
               type="button"
               aria-label="Previous photo"
               onClick={(e) => { e.stopPropagation(); step(-1); }}
-              style={{
-                position: "absolute",
-                left: "0.5rem",
-                top: "50%",
-                transform: "translateY(-50%)",
-                zIndex: 100000,
-                width: "3rem",
-                height: "3rem",
-                borderRadius: "9999px",
-                border: "1px solid rgba(255,255,255,0.2)",
-                background: "rgba(255,255,255,0.1)",
-                color: "#fff",
-                fontSize: "1.75rem",
-                cursor: "pointer",
-                display: "grid",
-                placeItems: "center",
-                backdropFilter: "blur(8px)",
-                transition: "background 0.2s",
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#f59e0b"; (e.currentTarget as HTMLButtonElement).style.color = "#000"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.1)"; (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-[100000] grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/10 text-white text-2xl backdrop-blur-md transition-colors hover:bg-[#c59b4b] hover:text-[#09251b] cursor-pointer"
             >
               ‹
             </button>
@@ -269,27 +269,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
               type="button"
               aria-label="Next photo"
               onClick={(e) => { e.stopPropagation(); step(1); }}
-              style={{
-                position: "absolute",
-                right: "0.5rem",
-                top: "50%",
-                transform: "translateY(-50%)",
-                zIndex: 100000,
-                width: "3rem",
-                height: "3rem",
-                borderRadius: "9999px",
-                border: "1px solid rgba(255,255,255,0.2)",
-                background: "rgba(255,255,255,0.1)",
-                color: "#fff",
-                fontSize: "1.75rem",
-                cursor: "pointer",
-                display: "grid",
-                placeItems: "center",
-                backdropFilter: "blur(8px)",
-                transition: "background 0.2s",
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#f59e0b"; (e.currentTarget as HTMLButtonElement).style.color = "#000"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.1)"; (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[100000] grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/10 text-white text-2xl backdrop-blur-md transition-colors hover:bg-[#c59b4b] hover:text-[#09251b] cursor-pointer"
             >
               ›
             </button>
@@ -297,7 +277,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
         )}
       </AnimatePresence>,
       document.body,
-      )}
+    )}
     </div>
   );
 }

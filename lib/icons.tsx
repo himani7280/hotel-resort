@@ -31,14 +31,6 @@ export function MailIcon({ size = 18, className = "", ...props }: IconProps) {
   );
 }
 
-export function ClockIcon({ size = 18, className = "", ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
 
 // --- Perks & Booking Icons ---
 export function ShieldCheckIcon({ size = 18, className = "", ...props }: IconProps) {
@@ -50,16 +42,6 @@ export function ShieldCheckIcon({ size = 18, className = "", ...props }: IconPro
   );
 }
 
-export function CarTransferIcon({ size = 18, className = "", ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2 10.9 2 11.2 2 11.5V16c0 .6.4 1 1 1h2" />
-      <circle cx="7" cy="17" r="2" />
-      <path d="M9 17h6" />
-      <circle cx="17" cy="17" r="2" />
-    </svg>
-  );
-}
 
 export function BreakfastIcon({ size = 18, className = "", ...props }: IconProps) {
   return (
@@ -85,15 +67,6 @@ export function YogaLotusIcon({ size = 18, className = "", ...props }: IconProps
   );
 }
 
-export function KeyIcon({ size = 18, className = "", ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <circle cx="7.5" cy="15.5" r="5.5" />
-      <path d="m21 2-9.6 9.6" />
-      <path d="m15.5 7.5 3 3L22 7l-3-3" />
-    </svg>
-  );
-}
 
 // --- Room Amenities Icons ---
 export function WifiIcon({ size = 16, className = "", ...props }: IconProps) {
@@ -238,21 +211,7 @@ export function YouTubeIcon({ size = 18, className = "", ...props }: IconProps) 
   );
 }
 
-export function XIcon({ size = 18, className = "", ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <path d="M4 4l16 16m0-16L4 20" />
-    </svg>
-  );
-}
 
-export function WhatsAppIcon({ size = 18, className = "", ...props }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  );
-}
 
 export function LinkedInIcon({ size = 18, className = "", ...props }: IconProps) {
   return (

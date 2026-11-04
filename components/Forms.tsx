@@ -1,96 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import type { Room } from "@/lib/data";
-import { contactContent as content } from "@/lib/data";
+import { contactContent as content } from "@/data/data";
 
-const { enquiry, contact, guestOptions, redirectHref, redirectDelayMs } = content.forms;
+const { contact, redirectHref, redirectDelayMs } = content.forms;
 
 const FIELD =
-  "w-full rounded-xl border border-forest/15 bg-white px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-mist/60 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-sm";
-const LABEL = "block space-y-1.5 text-xs font-semibold uppercase tracking-wider text-mist";
-
-export function EnquiryForm({ rooms }: { rooms: Room[] }) {
-  const params = useSearchParams();
-  const router = useRouter();
-  const [submitting, setSubmitting] = useState(false);
-
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitting(true);
-    // Smooth redirect to Thank You page
-    setTimeout(() => {
-      router.push(redirectHref);
-    }, redirectDelayMs);
-  };
-
-  return (
-    <motion.form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
-      <label className={LABEL}>
-        {enquiry.fields.name.label}
-        <input name="name" required placeholder={enquiry.fields.name.placeholder} className={FIELD} />
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.email.label}
-        <input name="email" type="email" required placeholder={enquiry.fields.email.placeholder} className={FIELD} />
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.phone.label}
-        <input name="phone" type="tel" required placeholder={enquiry.fields.phone.placeholder} className={FIELD} />
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.room.label}
-        <select name="room" defaultValue={params.get("room") ?? ""} className={FIELD}>
-          <option value="">{enquiry.fields.room.placeholder}</option>
-          {rooms.map((room) => (
-            <option key={room.slug} value={room.slug}>
-              {room.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.checkin.label}
-        <input name="checkin" type="date" required defaultValue={params.get("checkin") ?? ""} className={FIELD} />
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.checkout.label}
-        <input name="checkout" type="date" required defaultValue={params.get("checkout") ?? ""} className={FIELD} />
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.guests.label}
-        <select name="guests" defaultValue={params.get("guests") ?? guestOptions.defaultCount} className={FIELD}>
-          {guestOptions.counts.map((count) => (
-            <option key={count} value={count}>
-              {count} {count === 1 ? guestOptions.singular : guestOptions.plural}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className={LABEL}>
-        {enquiry.fields.occasion.label}
-        <select name="occasion" className={FIELD}>
-          {enquiry.fields.occasion.options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-      </label>
-      <label className={`${LABEL} sm:col-span-2`}>
-        {enquiry.fields.message.label}
-        <textarea name="message" rows={4} placeholder={enquiry.fields.message.placeholder} className={FIELD} />
-      </label>
-      <button
-        type="submit"
-        disabled={submitting}
-        className="btn-primary btn-gold rounded-xl! py-4! sm:col-span-2 disabled:opacity-75 transition-all"
-      >
-        {submitting ? enquiry.submitting : enquiry.submit}
-      </button>
-    </motion.form>
-  );
-}
+  "w-full rounded-xl border border-[#09251b]/15 bg-white px-4 py-3.5 text-sm text-[#0a1c15] outline-none transition placeholder:text-[#53685e]/60 focus:border-[#c59b4b] focus:ring-2 focus:ring-[#c59b4b]/20 shadow-sm";
+const LABEL = "block space-y-1.5 text-sm font-semibold uppercase tracking-wider text-[#53685e]";
 
 export function ContactForm() {
   const router = useRouter();
@@ -123,13 +42,15 @@ export function ContactForm() {
         {contact.fields.message.label}
         <textarea required rows={5} placeholder={contact.fields.message.placeholder} className={FIELD} />
       </label>
-      <button
-        type="submit"
-        disabled={submitting}
-        className="btn-primary btn-gold rounded-xl! py-4! sm:col-span-2 disabled:opacity-75 transition-all"
-      >
-        {submitting ? contact.submitting : contact.submit}
-      </button>
+      <div className="sm:col-span-2 flex items-center justify-start pt-1">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="relative z-1 inline-flex w-fit items-center justify-center gap-2 overflow-hidden rounded-full px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm font-bold tracking-[0.14em] uppercase whitespace-nowrap shrink-0 transition-[translate,scale,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-[0.97] before:content-[''] before:absolute before:top-0 before:-left-[120%] before:w-full before:h-full before:bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.45)_50%,transparent_100%)] before:-skew-x-20 before:transition-[left] before:duration-700 before:ease-in-out before:z-2 before:pointer-events-none hover:before:left-[120%] border border-white/35 bg-[linear-gradient(135deg,#c69b59_0%,#e2be82_50%,#c69b59_100%)] bg-[length:200%_auto] text-[#0b1e15]! shadow-[0_10px_28px_-8px_rgba(198,155,89,0.55)] hover:shadow-[0_16px_36px_-6px_rgba(198,155,89,0.75)] hover:bg-[position:right_center] disabled:opacity-75"
+        >
+          {submitting ? contact.submitting : contact.submit}
+        </button>
+      </div>
     </motion.form>
   );
 }

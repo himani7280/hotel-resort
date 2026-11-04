@@ -3,8 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { VARIANTS } from "@/lib/data";
-import { roomsContent as content } from "@/lib/data";
+import { VARIANTS } from "@/data/data";
+import { roomsContent as content } from "@/data/data";
 import { Photo } from "./Photo";
 
 const fill = (template: string, name: string, n?: number) =>
@@ -51,7 +51,7 @@ export function RoomGallery({ images, name }: RoomGalleryProps) {
             }`}
           >
             <Photo src={image} alt={fill(content.gallery.photoAlt, name, i + 1)} sizes="(min-width: 768px) 50vw, 100vw" />
-            <span className="absolute inset-0 bg-forest/0 transition group-hover:bg-forest/25" />
+            <span className="absolute inset-0 bg-[#09251b]/0 transition group-hover:bg-[#09251b]/25" />
           </motion.button>
         ))}
       </div>
@@ -83,7 +83,7 @@ export function RoomGallery({ images, name }: RoomGalleryProps) {
               type="button"
               onClick={() => setOpen(null)}
               aria-label={content.gallery.closeLabel}
-              className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-gold hover:text-forest"
+              className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-[#c59b4b] hover:text-[#09251b]"
             >
               {content.gallery.closeIcon}
             </button>

@@ -3,7 +3,7 @@
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { MOTION, VARIANTS } from "@/lib/data";
+import { MOTION, VARIANTS } from "@/data/data";
 
 const { ease: EASE, duration: DURATION } = MOTION;
 
@@ -101,7 +101,7 @@ export function ScrollProgress() {
   return (
     <div
       ref={ref}
-      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-gold via-lagoon to-teal"
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#c59b4b] via-[#1f7d58] to-[#14593f]"
     />
   );
 }
@@ -136,46 +136,6 @@ export function WordReveal({ text, className }: { text: string; className?: stri
   );
 }
 
-/** Mouse-follow 3D tilt with a soft spring. */
-export function Tilt({ children, className, max = 8 }: { children: ReactNode; className?: string; max?: number }) {
-  const rx = useSpring(0, { stiffness: 110, damping: 20, mass: 0.9 });
-  const ry = useSpring(0, { stiffness: 110, damping: 20, mass: 0.9 });
-
-  return (
-    <motion.div
-      className={className}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const box = event.currentTarget.getBoundingClientRect();
-        ry.set(((event.clientX - box.left) / box.width - 0.5) * max * 2);
-        rx.set(-((event.clientY - box.top) / box.height - 0.5) * max * 2);
-      }}
-      onPointerLeave={() => {
-        rx.set(0);
-        ry.set(0);
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** Slides an oversized child against scroll for a parallax feel. */
-export function Parallax({ children, className, offset = 80 }: { children: ReactNode; className?: string; offset?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
-
-  return (
-    <div ref={ref} className={className}>
-      <motion.div style={{ y }} className="absolute -inset-x-0 -inset-y-24">
-        {children}
-      </motion.div>
-    </div>
-  );
-}
-
 type FlipCardProps = { front: ReactNode; back: ReactNode; className?: string };
 
 /** Click/tap or hover flips the card around its Y axis. */
@@ -202,22 +162,6 @@ export function FlipCard({ front, back, className = "" }: FlipCardProps) {
         <div className={face}>{front}</div>
         <div className={`${face} [transform:rotateY(180deg)]`}>{back}</div>
       </motion.div>
-    </div>
-  );
-}
-
-/** Endless photo strip; pass images once, it duplicates them. */
-export function PhotoMarquee({ images, reverse = false }: { images: string[]; reverse?: boolean }) {
-  return (
-    <div className="overflow-hidden" aria-hidden="true">
-      <div className={`flex w-max gap-4 ${reverse ? "animate-marquee-rev" : "animate-marquee"}`}>
-        {[...images, ...images].map((src, i) => (
-          <div key={`${src}-${i}`} className="group relative h-56 w-80 shrink-0 overflow-hidden rounded-2xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

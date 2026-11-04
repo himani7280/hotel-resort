@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { MOTION } from "@/lib/data";
+import { MOTION } from "@/data/data";
 
 export default function Template({ children }: { children: ReactNode }) {
   return (

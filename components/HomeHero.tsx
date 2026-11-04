@@ -5,11 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
-import { VARIANTS } from "@/lib/data";
-import { useIntroDone } from "@/lib/intro";
-import { Sparkles, Waves } from "./BgFx";
+import { VARIANTS } from "@/data/data";
+import { useIntroDone } from "@/data/data";
+
 import { Magnetic } from "./Fx";
-import { sharedContent as shared } from "@/lib/data";
+import { sharedContent as shared } from "@/data/data";
 
 type HomeHeroProps = {
   images: string[];
@@ -41,7 +41,7 @@ export function HomeHero({ images, phrases }: HomeHeroProps) {
   });
 
   return (
-    <section ref={ref} className="relative flex min-h-svh items-center justify-center overflow-hidden bg-forest text-center text-white">
+    <section ref={ref} className="relative flex min-h-svh items-center justify-center overflow-hidden bg-[#09251b] text-center text-white">
       <AnimatePresence>
         <motion.div
           key={images[index]}
@@ -54,23 +54,22 @@ export function HomeHero({ images, phrases }: HomeHeroProps) {
           <Image src={images[index] ?? ""} alt="" fill unoptimized priority sizes="100vw" className="object-cover" />
         </motion.div>
       </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-b from-forest/75 via-forest/30 to-forest/90" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,color-mix(in_srgb,var(--color-forest)_55%,transparent)_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#09251b]/75 via-[#09251b]/30 to-[#09251b]/90" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,color-mix(in_srgb,#09251b_55%,transparent)_100%)]" />
 
-      {/* Bubble Animation */}
-      <Sparkles />
+
+
 
       {/* Bottom Wave Animation */}
-      <Waves className="text-cream" />
 
       <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-32 sm:px-6">
         {/* 2-line title: Line 1 white text, Line 2 animated text strictly in 1 line */}
         <motion.h1
           {...show(VARIANTS.hero.title, 0.5)}
-          className="mx-auto font-serif text-2xl font-medium tracking-tight sm:text-4xl md:text-5xl lg:text-6xl drop-shadow-xl"
+          className="mx-auto font-(family-name:--font-heading) text-2xl font-medium tracking-tight sm:text-4xl md:text-5xl lg:text-6xl drop-shadow-xl"
         >
           <span className="block text-white drop-shadow text-nowrap whitespace-nowrap">{shared.hero.titleLine1}</span>
-          <span className="block text-gold-gradient italic mt-2 min-h-[1.25em] drop-shadow text-nowrap whitespace-nowrap overflow-hidden">
+          <span className="block bg-[linear-gradient(100deg,color-mix(in_srgb,#c59b4b_60%,white)_0%,#c59b4b_45%,color-mix(in_srgb,#c59b4b_50%,white)_100%)] bg-clip-text text-transparent italic mt-2 min-h-[1.25em] drop-shadow text-nowrap whitespace-nowrap overflow-hidden inline-block pr-[0.22em] -mr-[0.12em] align-baseline">
             {done && <TypeAnimation sequence={sequence} wrapper="span" speed={45} deletionSpeed={65} repeat={Infinity} />}
           </span>
         </motion.h1>
@@ -78,7 +77,7 @@ export function HomeHero({ images, phrases }: HomeHeroProps) {
         {/* Direct CTA button right below heading */}
         <motion.div {...show(VARIANTS.hero.subtitle, 0.7)} className="mt-8 flex items-center justify-center">
           <Magnetic>
-            <Link href={shared.hero.cta.href} className="btn-primary btn-gold px-9 py-3.5 text-xs font-semibold tracking-[0.2em] shadow-xl">
+            <Link href={shared.hero.cta.href} className="relative z-1 inline-flex items-center justify-center gap-[0.65rem] overflow-hidden rounded-full uppercase transition-[translate,scale,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-[0.97] before:content-[''] before:absolute before:top-0 before:-left-[120%] before:w-full before:h-full before:bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.45)_50%,transparent_100%)] before:-skew-x-20 before:transition-[left] before:duration-700 before:ease-in-out before:z-2 before:pointer-events-none hover:before:left-[120%] border border-white/35 bg-[linear-gradient(135deg,#c69b59_0%,#e2be82_50%,#c69b59_100%)] bg-[length:200%_auto] text-[#0b1e15]! hover:shadow-[0_16px_36px_-6px_rgba(198,155,89,0.75)] hover:bg-[position:right_center] w-fit inline-flex whitespace-nowrap shrink-0 px-6 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm font-bold tracking-[0.12em] sm:tracking-[0.16em] shadow-xl">
               {shared.hero.cta.label}
             </Link>
           </Magnetic>
@@ -92,7 +91,7 @@ export function HomeHero({ images, phrases }: HomeHeroProps) {
             type="button"
             aria-label={`Slide ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`h-1.5 rounded-full transition-all ${i === index ? "w-8 bg-gold" : "w-3 bg-white/50"}`}
+            className={`h-1.5 rounded-full transition-all ${i === index ? "w-8 bg-[#c59b4b]" : "w-3 bg-white/50"}`}
           />
         ))}
       </div>

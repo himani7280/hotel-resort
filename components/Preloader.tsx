@@ -2,8 +2,8 @@
 
 import { AnimatePresence, animate, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { LEAFLETS, LEG_LEFT, SUN, WAVE_LOWER, WAVE_UPPER } from "@/lib/emblem";
-import { markIntroDone } from "@/lib/intro";
+
+import { markIntroDone } from "@/data/data";
 
 const STORAGE_KEY = "suryavana-intro-seen";
 const EASE = [0.76, 0, 0.24, 1] as const;
@@ -62,17 +62,17 @@ export function Preloader() {
       {show && (
         <motion.div key="preloader" className="fixed inset-0 z-[100]" aria-hidden="true">
           <motion.div
-            className="absolute inset-x-0 top-0 h-1/2 bg-forest"
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#09251b]"
             animate={{ y: closing ? "-100%" : 0 }}
             transition={{ duration: 0.95, ease: EASE }}
           />
           <motion.div
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-forest"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#09251b]"
             animate={{ y: closing ? "100%" : 0 }}
             transition={{ duration: 0.95, ease: EASE }}
           />
           <motion.div
-            className="absolute inset-x-0 top-1/2 h-px bg-gold"
+            className="absolute inset-x-0 top-1/2 h-px bg-[#c59b4b]"
             initial={{ scaleX: 0, opacity: 0 }}
             animate={closing ? { scaleX: [0, 1, 1], opacity: [1, 1, 0] } : { scaleX: 0 }}
             transition={{ duration: 0.9 }}
@@ -84,7 +84,7 @@ export function Preloader() {
             transition={{ duration: 0.6 }}
           >
             <motion.div
-              className="absolute h-[28rem] w-[28rem] rounded-full bg-teal/30 blur-3xl"
+              className="absolute h-[28rem] w-[28rem] rounded-full bg-[#14593f]/30 blur-3xl"
               animate={{ scale: [0.8, 1.15, 0.9], opacity: [0.3, 0.8, 0.5] }}
               transition={{ duration: 3, ease: "easeInOut" }}
             />
@@ -104,7 +104,7 @@ export function Preloader() {
               </div>
             </motion.div>
 
-            <h2 className="relative mt-8 flex font-serif text-3xl font-semibold tracking-[0.3em] text-white sm:text-5xl">
+            <h2 className="relative mt-8 flex font-(family-name:--font-heading) text-3xl font-semibold tracking-[0.3em] text-white sm:text-5xl">
               {NAME.map((letter, i) => (
                 <span key={i} className="inline-block overflow-hidden">
                   <motion.span
@@ -119,7 +119,7 @@ export function Preloader() {
               ))}
             </h2>
             <motion.p
-              className="relative mt-3 text-xs font-medium uppercase text-gold"
+              className="relative mt-3 text-sm font-medium uppercase text-[#c59b4b]"
               initial={{ opacity: 0, letterSpacing: "0.1em" }}
               animate={{ opacity: 1, letterSpacing: "0.55em" }}
               transition={{ delay: 1.7, duration: 1.2, ease: "easeOut" }}
@@ -130,15 +130,15 @@ export function Preloader() {
             <div className="relative mt-10 w-56">
               <div className="h-px w-full bg-white/15">
                 <motion.div
-                  className="h-px origin-left bg-gradient-to-r from-gold to-lagoon"
+                  className="h-px origin-left bg-gradient-to-r from-[#c59b4b] to-[#1f7d58]"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 2.4, ease: "easeInOut" }}
                 />
               </div>
-              <p className="mt-3 font-serif text-sm tabular-nums text-white/60">
+              <p className="mt-3 font-(family-name:--font-heading) text-sm tabular-nums text-white/60">
                 <span ref={counter}>00</span>
-                <span className="text-gold">%</span>
+                <span className="text-[#c59b4b]">%</span>
               </p>
             </div>
           </motion.div>

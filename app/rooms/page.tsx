@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { IMG, ROOMS, ROOM_FILTERS } from "@/lib/data";
+import { IMG, ROOMS, ROOM_FILTERS } from "@/data/data";
 import { PageHero } from "@/components/PageHero";
 import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Sparkles } from "@/components/BgFx";
-import { roomsContent as content } from "@/lib/data";
+import { roomsContent as content } from "@/data/data";
 
 export const metadata: Metadata = {
   title: content.metadata.title,

@@ -1,7 +1,22 @@
+import * as React from "react";
 import type { TargetAndTransition, Transition, Variants } from "framer-motion";
 import raw from "./data.json";
 
-/** All site content lives in data/data.json; edit that file to change the site. */
+/**
+ * All site content lives in data/data.json (HotelResort -> fonts, themes, templateComponents, sections -> variants).
+ * Edit that file to change the site; this is the only ts file that reads it.
+ */
+const hotel = raw.HotelResort;
+const s = hotel.sections;
+export const fonts = hotel.fonts;
+export const templateComponents = hotel.templateComponents;
+export const sections = s;
+
+const header = s.SiteChrome.variants.HotelResortHeader1;
+const footer = s.SiteChrome.variants.HotelResortFooter1;
+const images = s.Media.variants.HotelResortImages1.images;
+const rooms = s.Rooms.variants.HotelResortRooms1;
+const motion = s.Motion.variants.HotelResortMotion1;
 
 export type RoomCategory = "Garden" | "Ocean" | "Suite" | "Villa";
 
@@ -48,16 +63,16 @@ export type Post = {
 type Brand = { name: string; tagline: string; phone: string; email: string; address: string; hours: string[] };
 type NavLink = { label: string; href: string };
 
-export const BRAND: Brand = raw.brand;
-export const NAV_LINKS: NavLink[] = raw.navLinks;
-export const IMG: Record<keyof typeof raw.images, string> = raw.images;
-export const ROOM_FILTERS: string[] = raw.roomFilters;
-export const ROOMS: Room[] = raw.rooms as Room[];
-export const EXPERIENCES: Experience[] = raw.experiences;
-export const AMENITIES: string[] = raw.amenities;
-export const TESTIMONIALS: Testimonial[] = raw.testimonials;
-export const STATS: Stat[] = raw.stats;
-export const POSTS: Post[] = raw.posts;
+export const BRAND: Brand = header.brand;
+export const NAV_LINKS: NavLink[] = header.navLinks;
+export const IMG: Record<keyof typeof images, string> = images;
+export const ROOM_FILTERS: string[] = rooms.filters;
+export const ROOMS: Room[] = rooms.rooms as Room[];
+export const EXPERIENCES: Experience[] = s.Experiences.variants.HotelResortExperiences1.experiences;
+export const AMENITIES: string[] = rooms.amenities;
+export const TESTIMONIALS: Testimonial[] = s.Testimonials.variants.HotelResortTestimonials1.testimonials;
+export const STATS: Stat[] = s.Stats.variants.HotelResortStats1.stats;
+export const POSTS: Post[] = s.Blog.variants.HotelResortBlog1.posts;
 
 export const getRoom = (slug: string) => ROOMS.find((room) => room.slug === slug);
 export const getPost = (slug: string) => POSTS.find((post) => post.slug === slug);
@@ -82,24 +97,24 @@ export type HomeContent = {
   contact: { hours: string; mapSrc: string };
 };
 
-export const HOME: HomeContent = raw.home;
+export const HOME: HomeContent = s.Home.variants.HotelResortHomeMedia1;
 
 export type MotionConfig = {
   ease: [number, number, number, number];
   duration: number;
-  reveal: Record<keyof typeof raw.motion.reveal, Variants>;
+  reveal: Record<keyof typeof motion.motion.reveal, Variants>;
   stagger: { container: Variants; item: Variants };
   word: { container: Variants; item: Variants };
   stack: { topOffset: number; step: number; endScale: number; endOpacity: number };
   page: { initial: TargetAndTransition; animate: TargetAndTransition; transition: Transition };
 };
 
-export const MOTION = raw.motion as unknown as MotionConfig;
+export const MOTION = motion.motion as unknown as MotionConfig;
 
 /**
  * Variants exported directly from data.json "variants" key
  */
-export const VARIANTS = raw.variants as {
+export const VARIANTS = motion.variants as {
   hero: Record<"container" | "title" | "subtitle" | "cta", Variants>;
   fade: Variants;
   slideUp: Variants;
@@ -109,7 +124,7 @@ export const VARIANTS = raw.variants as {
   scale: Variants;
   navbar: Variants;
   drawerItem: Variants;
-  reveal: Record<keyof typeof raw.motion.reveal, Variants>;
+  reveal: Record<keyof typeof motion.motion.reveal, Variants>;
   stagger: { container: Variants; item: Variants };
   word: { container: Variants; item: Variants };
 };
@@ -125,42 +140,73 @@ export type GalleryContent = {
   cta: { title: string; text: string };
 };
 
-export const GALLERY: GalleryContent = raw.gallery;
+export const GALLERY: GalleryContent = s.Gallery.variants.HotelResortGallery1;
 
-export type FontConfig = { family: string; weights: string[] };
-export const FONTS = raw.fonts as {
-  sans: FontConfig;
-  serif: FontConfig;
-  display: { family: string; cdnUrl: string; fallback: string };
+
+// Page copy, one variant per page/section
+export const aboutContent = s.About.variants.HotelResortAboutPage1;
+export const blogContent = s.Blog.variants.HotelResortBlogPage1;
+export const contactContent = s.Contact.variants.HotelResortContactPage1;
+export const diningContent = s.Dining.variants.HotelResortDining1;
+export const homeContent = s.Home.variants.HotelResortHomeContent1;
+export const miscContent = s.Misc.variants.HotelResortMisc1;
+export const roomsContent = s.Rooms.variants.HotelResortRoomsPage1;
+export const sharedContent = {
+  site: header.site,
+  navbar: header.navbar,
+  footer: footer.footer,
+  hero: s.Hero.variants.HotelResortHomeHero1,
 };
 
-// Consolidated content exports from single data.json
-export const content = raw.content;
-export const aboutContent = raw.content.about;
-export const blogContent = raw.content.blog;
-export const contactContent = raw.content.contact;
-export const diningContent = raw.content.dining;
-export const homeContent = raw.content.home;
-export const miscContent = raw.content.misc;
-export const roomsContent = raw.content.rooms;
-export const sharedContent = raw.content.shared;
-export const wellnessContent = raw.content.wellness;
+export const faqVariant = s.Faq.variants.HotelResortFaq1;
+export const ctaVariant = s.Cta.variants.HotelResortCta1;
+export const heroVariants = s.Hero.variants;
 
-// Template & Section Variants exports
-export const HotelResort = (raw as any).HotelResort;
-export const Investment = (raw as any).Investment;
-export const templateComponents = (raw as any).HotelResort?.templateComponents;
-export const sections = ((raw as any).HotelResort?.sections || (raw as any).sections) as {
-  Hero: { variants: Record<string, any> };
-  Faq: { variants: Record<string, any> };
-  Cta: { variants: Record<string, any> };
-  About: { variants: Record<string, any> };
-  Contact: { variants: Record<string, any> };
-  [key: string]: any;
+// ---------------------------------------------------------------- Suryavana emblem geometry (Logo + Preloader)
+export const LEG_LEFT = "M32 9 C28 22 18 38 8 56";
+
+/** Leaflets of the left frond as [x1, y1, x2, y2]; the right frond mirrors them. */
+export const LEAFLETS: [number, number, number, number][] = [
+  [28.9, 17.2, 23.6, 14.8],
+  [24.7, 26.0, 17.8, 23.2],
+  [19.6, 35.4, 11.8, 32.2],
+  [14.0, 45.5, 6.8, 42.4],
+];
+
+export const WAVE_UPPER = "M17 47 q3.75 -3.5 7.5 0 t7.5 0 t7.5 0 t7.5 0";
+export const WAVE_LOWER = "M14 52.5 q3.6 -3 7.2 0 t7.2 0 t7.2 0 t7.2 0 t7.2 0";
+
+export const SUN = { cx: 32, cy: 36.5, r: 6 };
+
+
+// ---------------------------------------------------------------- First-visit intro state (Preloader -> Navbar/Hero)
+let introDone = false;
+const introListeners = new Set<() => void>();
+
+export const markIntroDone = () => {
+  if (introDone) return;
+  introDone = true;
+  introListeners.forEach((listener) => listener());
 };
 
-export const faqVariant = sections.Faq.variants.HotelResortFaq1;
-export const ctaVariant = sections.Cta.variants.HotelResortCta1;
-export const heroVariants = sections.Hero.variants;
+const subscribeToIntro = (listener: () => void) => {
+  introListeners.add(listener);
+  return () => {
+    introListeners.delete(listener);
+  };
+};
+
+/** False until the first-visit preloader has opened (or was skipped). */
+export const useIntroDone = () => {
+  const syncStore = React.useSyncExternalStore;
+  if (typeof syncStore === "function") {
+    return syncStore(
+      subscribeToIntro,
+      () => introDone,
+      () => false,
+    );
+  }
+  return false;
+};
 
 export default raw;

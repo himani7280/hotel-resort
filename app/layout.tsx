@@ -1,22 +1,31 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/Motion";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Preloader } from "@/components/Preloader";
-import { FONTS } from "@/lib/data";
-import { sharedContent as shared } from "@/lib/data";
+import { fonts } from "@/data/data";
+import { sharedContent as shared } from "@/data/data";
 
-const googleFontsHref = `https://fonts.googleapis.com/css2?${[FONTS.sans, FONTS.serif]
+const googleFontsHref = `https://fonts.googleapis.com/css2?${fonts.googleFonts
   .map((font) => `family=${font.family.replace(/ /g, "+")}:wght@${font.weights.join(";")}`)
   .join("&")}&display=swap`;
 
 const fontVars = {
-  "--font-body": `"${FONTS.sans.family}", system-ui, sans-serif`,
-  "--font-heading": `"${FONTS.display.family}", ${FONTS.display.fallback}`,
+  "--font-body": `"${fonts.body.family}", ${fonts.body.fallback}`,
+  "--font-heading": `"${fonts.heading.family}", ${fonts.heading.fallback}`,
 } as React.CSSProperties;
+
+
+const bodyClass = [
+  "flex min-h-full flex-col overflow-x-hidden bg-[#faf7f0] text-[15px] leading-[1.7] text-[#0a1c15]",
+  "font-(family-name:--font-body) [text-rendering:optimizeLegibility] transition-colors duration-400",
+  "selection:bg-[#c59b4b] selection:text-[#09251b]",
+  "[&_:where(h1,h2,h3,h4,h5,h6)]:font-(family-name:--font-heading) [&_:where(h1,h2,h3,h4,h5,h6)]:tracking-[-0.015em]",
+  "[&_:where(a,button,summary,[role=button])]:cursor-pointer",
+  "[&_:focus-visible]:rounded-md [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-[#c59b4b]",
+].join(" ");
 
 
 export const metadata: Metadata = {
@@ -26,19 +35,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="tropical" suppressHydrationWarning style={fontVars} className="h-full antialiased">
+    <html lang="en" suppressHydrationWarning style={fontVars} className="h-full scroll-smooth antialiased motion-reduce:scroll-auto">
       <head>
         <link rel="stylesheet" href={googleFontsHref} />
-        <link rel="stylesheet" href={FONTS.display.cdnUrl} />
+        <link rel="stylesheet" href={fonts.heading.cdnUrl} />
       </head>
-      <body className="flex min-h-full flex-col overflow-x-hidden">
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("suryavana-theme")||localStorage.getItem("aurelia-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
-          }}
-        />
+      <body className={bodyClass}>
         <MotionProvider>
           <Preloader />
           <ScrollProgress />
