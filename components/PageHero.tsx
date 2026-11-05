@@ -15,7 +15,7 @@ type PageHeroProps = {
   crumbs: Crumb[];
 };
 
-export function PageHero({ title, subtitle, image, crumbs }: PageHeroProps) {
+export function PageHero({ title, image, crumbs }: PageHeroProps) {
   const done = useIntroDone();
   return (
     <section className="relative flex min-h-[65vh] sm:min-h-[72vh] lg:min-h-[80vh] items-end overflow-hidden bg-[#09251b] pb-20 pt-36 text-white">
@@ -62,16 +62,6 @@ export function PageHero({ title, subtitle, image, crumbs }: PageHeroProps) {
         >
           {title}
         </motion.h1>
-        {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={done ? { opacity: 1, y: 0 } : undefined}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="mt-3 text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed"
-          >
-            {subtitle}
-          </motion.p>
-        )}
       </div>
     </section>
   );

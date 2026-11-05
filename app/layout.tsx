@@ -8,14 +8,8 @@ import { Preloader } from "@/components/Preloader";
 import { fonts } from "@/data/data";
 import { sharedContent as shared } from "@/data/data";
 
-const googleFontsHref = `https://fonts.googleapis.com/css2?${fonts.googleFonts
-  .map((font) => `family=${font.family.replace(/ /g, "+")}:wght@${font.weights.join(";")}`)
-  .join("&")}&display=swap`;
-
-const fontVars = {
-  "--font-body": `"${fonts.body.family}", ${fonts.body.fallback}`,
-  "--font-heading": `"${fonts.heading.family}", ${fonts.heading.fallback}`,
-} as React.CSSProperties;
+const googleFontsHref = fonts.googleFontsHref;
+const fontVars = fonts.fontVars as React.CSSProperties;
 
 
 const bodyClass = [

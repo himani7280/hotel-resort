@@ -71,6 +71,7 @@ export const ROOMS: Room[] = rooms.rooms as Room[];
 export const EXPERIENCES: Experience[] = s.Experiences.variants.HotelResortExperiences1.experiences;
 export const AMENITIES: string[] = rooms.amenities;
 export const TESTIMONIALS: Testimonial[] = s.Testimonials.variants.HotelResortTestimonials1.testimonials;
+export const testimonialsVariant = s.Testimonials.variants.HotelResortTestimonials1;
 export const STATS: Stat[] = s.Stats.variants.HotelResortStats1.stats;
 export const POSTS: Post[] = s.Blog.variants.HotelResortBlog1.posts;
 
@@ -132,8 +133,10 @@ export const VARIANTS = motion.variants as {
 export type GalleryItem = { src: string; title: string; category: string };
 
 export type GalleryContent = {
+  metadata?: { title: string; description: string };
   hero: { title: string; subtitle: string; image: string };
   intro: { eyebrow: string; title: string; text: string };
+  heading?: { eyebrow: string; title: string; text: string };
   arches: { label: string; caption: string; image: string }[];
   categories: string[];
   items: GalleryItem[];

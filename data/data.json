@@ -38,7 +38,12 @@
             "800"
           ]
         }
-      ]
+      ],
+      "fontVars": {
+        "--font-body": "\"Poppins\", system-ui, sans-serif",
+        "--font-heading": "\"Google Sans\", Plus Jakarta Sans, system-ui, sans-serif"
+      },
+      "googleFontsHref": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     },
     "templateComponents": {
       "template-1": {
@@ -776,20 +781,28 @@
                   "label": "Connect With Us",
                   "href": "/contact"
                 }
-              ]
+              ],
+              "storyText": "Founded in 2013, Suryavana is an eco-haven carved in ancient teak groves and coastal breezes for unhurried stillness and deep rejuvenation.",
+              "badge": "Est. 2013 · Sanctuary",
+              "estateBadge": "Hand-Chiseled Teak & Stone",
+              "estateSubtext": "Untouched Forest Canopy",
+              "architectureAlt": "Suryavana Heritage Architecture & Grounds"
             },
             "missionVision": {
               "eyebrow": "Purpose",
-              "title": "Our Mission & Vision"
+              "title": "Our Mission & Vision",
+              "purposeLabel": "Our Purpose",
+              "horizonLabel": "Our Horizon"
             },
             "whyUs": {
               "eyebrow": "Why Choose Us",
               "title": "Why Choose Suryavana",
-              "text": "A few reasons travellers keep returning to the sanctuary."
+              "text": "A few reasons travellers keep returning to the sanctuary.",
+              "detailLabel": "Sanctuary Detail"
             },
             "values": {
               "eyebrow": "What We Cherish",
-              "title": "Values That Shape Every Suryavana Stay",
+              "title": "Values That Shape Every\nSuryavana Stay",
               "text": "Rooted in reverence for nature, sustainable luxury, and generous hospitality.",
               "flipHint": "Tap to explore ↻"
             }
@@ -1362,7 +1375,14 @@
                 "quote": "Peaceful, green and spotless. I did yoga at dawn, read all afternoon and ate like a queen every night.",
                 "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160&h=160&fit=crop&crop=faces&q=80"
               }
-            ]
+            ],
+            "labels": {
+              "showing": "Showing",
+              "of": "of",
+              "impressions": "Guest Impressions",
+              "prevAria": "Previous testimonials",
+              "nextAria": "Next testimonials"
+            }
           }
         }
       },
@@ -1708,6 +1728,15 @@
             "cta": {
               "title": "Found a view you love?",
               "text": "Tell us which one and we will find you the room that looks onto it."
+            },
+            "metadata": {
+              "title": "Gallery | Suryavana Hotel & Resort",
+              "description": "Visual impressions of Suryavana Hotel & Resort: Sunrise, Waters, Forest, Stays, and Botanical Table."
+            },
+            "heading": {
+              "eyebrow": "Sanctuary Impressions",
+              "title": "Sunrise, Waters, Forest, Stays & Table",
+              "text": "Filter through our visual journey capturing the spirit of Surya (Sun) and Vana (Forest)."
             }
           }
         }
@@ -1880,7 +1909,8 @@
                 "heading": "Suryavana Hotel & Resort"
               },
               "map": {
-                "title": "Suryavana Hotel & Resort USA location map"
+                "title": "Suryavana Hotel & Resort USA location map",
+                "badge": "Suryavana Sanctuary Grounds"
               },
               "faq": {
                 "eyebrow": "Frequently Asked Questions",
@@ -2133,7 +2163,12 @@
                 "question": "Is the resort family-friendly and suitable for young children?",
                 "answer": "We welcome families and provide private family pavilions, bespoke nature trails, junior culinary classes, and certified nanny care."
               }
-            ]
+            ],
+            "metadata": {
+              "title": "Frequently Asked Questions | Suryavana Hotel & Resort",
+              "description": "Find clear answers about reservations, check-in, airport transfers, dining, and restorative rituals at Suryavana Hotel & Resort."
+            },
+            "curatedBy": "Curated by Suryavana Guest Concierge"
           }
         }
       },

@@ -8,8 +8,8 @@ import { CtaNewsletter } from "@/components/CtaNewsletter";
 const faqHero = heroVariants.HotelResortFaqHero1;
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Suryavana Hotel & Resort",
-  description: "Find clear answers about reservations, check-in, airport transfers, dining, and restorative rituals at Suryavana Hotel & Resort.",
+  title: (faqVariant as { metadata?: { title: string; description: string } }).metadata?.title ?? "Frequently Asked Questions | Suryavana Hotel & Resort",
+  description: (faqVariant as { metadata?: { title: string; description: string } }).metadata?.description ?? "Find clear answers about reservations, check-in, airport transfers, dining, and restorative rituals at Suryavana Hotel & Resort.",
 };
 
 export default function FaqPage() {

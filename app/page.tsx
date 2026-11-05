@@ -100,15 +100,15 @@ export default function Home() {
 
             {/* Floating secondary badge image */}
             {introSecondary && (
-              <Float className="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-4 w-36 sm:w-44 md:w-52 overflow-hidden rounded-3xl border-4 border-[#faf7f0] shadow-2xl group z-10 transition-transform duration-500 hover:scale-105">
-                <div className="relative h-28 sm:h-40 w-full">
+              <Float className="absolute -bottom-4 -left-2 sm:-bottom-6 sm:-left-4 w-44 sm:w-48 md:w-56 overflow-hidden rounded-2xl sm:rounded-3xl border-4 border-[#faf7f0] shadow-2xl group z-10 transition-transform duration-500 hover:scale-105">
+                <div className="relative h-32 sm:h-40 w-full">
                   <Photo
                     src={introSecondary}
                     alt={home.about.secondaryImageAlt}
                     sizes="224px"
                     className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
-                  <div className="pointer-events-none absolute bottom-2 left-2 text-sm font-medium bg-[#09251b]/85 text-[#c59b4b] px-2.5 py-1 rounded-full shadow">
+                  <div className="pointer-events-none absolute bottom-2 left-2 text-[11px] sm:text-xs font-semibold whitespace-nowrap bg-[#09251b]/92 text-[#c59b4b] px-3 py-1 rounded-full shadow-md border border-[#c59b4b]/30 backdrop-blur-sm">
                     {home.about.secondaryImageCaption}
                   </div>
                 </div>

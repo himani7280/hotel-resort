@@ -7,12 +7,13 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 
 export const metadata: Metadata = {
-  title: "Gallery | Suryavana Hotel & Resort",
-  description: "Visual impressions of Suryavana Hotel & Resort: Sunrise, Waters, Forest, Stays, and Botanical Table.",
+  title: GALLERY.metadata?.title ?? "Gallery | Suryavana Hotel & Resort",
+  description: GALLERY.metadata?.description ?? "Visual impressions of Suryavana Hotel & Resort: Sunrise, Waters, Forest, Stays, and Botanical Table.",
 };
 
 export default function GalleryPage() {
-  const { hero, categories, items } = GALLERY;
+  const { hero, categories, items, heading, intro } = GALLERY;
+  const sectionHeading = heading ?? intro;
 
   return (
     <>
@@ -23,9 +24,9 @@ export default function GalleryPage() {
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <SectionHeading
             center
-            eyebrow="Sanctuary Impressions"
-            title="Sunrise, Waters, Forest, Stays & Table"
-            text="Filter through our visual journey capturing the spirit of Surya (Sun) and Vana (Forest)."
+            eyebrow={sectionHeading.eyebrow}
+            title={sectionHeading.title}
+            text={sectionHeading.text}
           />
           <Reveal className="mt-8">
             <GalleryExplorer items={items} categories={categories} />

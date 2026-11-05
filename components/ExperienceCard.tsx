@@ -13,7 +13,7 @@ export function ExperienceCard({ item }: { item: Experience }) {
 
   return (
     <article
-      className="group relative h-[340px] sm:h-[420px] lg:h-[460px] overflow-hidden rounded-[1.75rem] bg-[#09251b] shadow-lg shadow-[#09251b]/10"
+      className="group relative h-[360px] sm:h-[430px] lg:h-[470px] overflow-hidden rounded-[1.75rem] bg-[#09251b] shadow-lg shadow-[#09251b]/10"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
@@ -30,10 +30,10 @@ export function ExperienceCard({ item }: { item: Experience }) {
           initial={false}
           animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden"
+          className="overflow-hidden px-1 pt-1 pb-3"
         >
           <p className="mt-2.5 sm:mt-3.5 border-t border-white/20 pt-2.5 sm:pt-3 text-xs sm:text-sm leading-relaxed text-white/90 line-clamp-2 sm:line-clamp-none">{item.back}</p>
-          <div className="mt-3 sm:mt-4">
+          <div className="mt-3 sm:mt-4 pb-1">
             <Link
               href={item.href}
               className="relative z-1 inline-flex w-fit items-center justify-center gap-2 overflow-hidden rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0 transition-[translate,scale,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-[0.97] before:content-[''] before:absolute before:top-0 before:-left-[120%] before:w-full before:h-full before:bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.45)_50%,transparent_100%)] before:-skew-x-20 before:transition-[left] before:duration-700 before:ease-in-out before:z-2 before:pointer-events-none hover:before:left-[120%] border border-white/35 bg-[linear-gradient(135deg,#c69b59_0%,#e2be82_50%,#c69b59_100%)] bg-[length:200%_auto] text-[#0b1e15]! shadow-[0_10px_28px_-8px_rgba(198,155,89,0.55)] hover:shadow-[0_16px_36px_-6px_rgba(198,155,89,0.75)] hover:bg-[position:right_center]"

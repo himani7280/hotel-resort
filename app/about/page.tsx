@@ -116,7 +116,7 @@ export default function AboutPage() {
               <SectionHeading eyebrow={heritage.eyebrow} title={heritage.title} />
               {/* Ultra-concise single sentence */}
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#09251b]/85 text-left">
-                Founded in 2013, Suryavana is an eco-haven carved in ancient teak groves and coastal breezes for unhurried stillness and deep rejuvenation.
+                {heritage.storyText}
               </p>
 
               {/* Left-Right Balanced Hallmarks Grid */}
@@ -145,7 +145,7 @@ export default function AboutPage() {
                   ))}
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#14593f]">
-                  Est. 2013 · Sanctuary
+                  {heritage.badge}
                 </span>
               </div>
 
@@ -153,16 +153,16 @@ export default function AboutPage() {
               <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden rounded-2xl border-2 border-[#c59b4b]/35 shadow-lg group">
                 <Photo
                   src={IMG.roomHeritage || IMG.woodVilla}
-                  alt="Suryavana Heritage Architecture & Grounds"
+                  alt={heritage.architectureAlt}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09251b]/75 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 inset-x-3 flex items-center justify-between text-xs text-white">
                   <span className="bg-[#09251b]/85 border border-[#c59b4b]/30 backdrop-blur-md text-[#c59b4b] font-semibold uppercase tracking-wider px-3 py-1 rounded-full shadow">
-                    Hand-Chiseled Teak & Stone
+                    {heritage.estateBadge}
                   </span>
-                  <span className="text-white/80 font-medium">Untouched Forest Canopy</span>
+                  <span className="text-white/80 font-medium">{heritage.estateSubtext}</span>
                 </div>
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function AboutPage() {
                         <Icon size={26} />
                       </span>
                       <span className="rounded-full bg-[#09251b]/10 px-3.5 py-1 text-sm font-semibold uppercase tracking-[0.22em] text-[#09251b]/70 border border-[#09251b]/10">
-                        {isMission ? "Our Purpose" : "Our Horizon"}
+                        {isMission ? about.missionVision.purposeLabel : about.missionVision.horizonLabel}
                       </span>
                     </div>
 
@@ -261,7 +261,7 @@ export default function AboutPage() {
                   {/* Bottom micro accent */}
                   <div className="mt-6 flex items-center gap-1.5 text-xs xl:text-sm text-[#c59b4b]/75 group-hover:text-[#c59b4b] transition-colors duration-300 whitespace-nowrap shrink-0">
                     <span className="h-px w-4 xl:w-6 bg-[#c59b4b]/40 group-hover:w-8 xl:group-hover:w-10 transition-all duration-300 shrink-0" />
-                    <span className="text-xs xl:text-sm uppercase tracking-wider xl:tracking-widest font-semibold whitespace-nowrap shrink-0">Sanctuary Detail</span>
+                    <span className="text-xs xl:text-sm uppercase tracking-wider xl:tracking-widest font-semibold whitespace-nowrap shrink-0">{about.whyUs.detailLabel}</span>
                   </div>
                 </div>
               );

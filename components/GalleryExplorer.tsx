@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { GalleryItem } from "@/data/data";
 import { Photo } from "./Photo";
+import { ChevronDownIcon } from "@/lib/icons";
 
 type GalleryExplorerProps = { items: GalleryItem[]; categories: string[] };
 
@@ -126,9 +127,33 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
 
   return (
     <div>
-      {/* ── Category filter tabs ── */}
+      {/* Mobile Category Dropdown (< sm) */}
+      <div className="sm:hidden mb-7 w-full max-w-xs mx-auto">
+        <label htmlFor="gallery-category-select" className="sr-only">
+          Select Category
+        </label>
+        <div className="relative">
+          <select
+            id="gallery-category-select"
+            value={active}
+            onChange={(e) => setActive(e.target.value)}
+            className="w-full appearance-none rounded-full border border-[#c59b4b]/40 bg-[#09251b] px-5 py-3 pr-10 text-xs font-semibold uppercase tracking-wider text-[#faf7f0] shadow-md outline-none transition-colors focus:border-[#c59b4b]"
+          >
+            {categories.map((category) => (
+              <option key={category} value={category} className="bg-[#09251b] text-white">
+                {category}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#c59b4b]">
+            <ChevronDownIcon size={16} />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop / Tablet Single-Line Category Tabs (>= sm) */}
       <div
-        className="mb-8 sm:mb-10 flex flex-wrap justify-center gap-2 sm:gap-3"
+        className="hidden sm:flex mb-8 sm:mb-10 flex-nowrap items-center justify-center gap-2 sm:gap-3 overflow-x-auto pb-1"
         role="tablist"
         aria-label="Gallery categories"
       >
@@ -139,7 +164,7 @@ export function GalleryExplorer({ items, categories }: GalleryExplorerProps) {
             role="tab"
             aria-selected={active === category}
             onClick={() => setActive(category)}
-            className="relative rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+            className="relative rounded-full px-5 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             {active === category && (
               <motion.span

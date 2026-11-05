@@ -68,7 +68,8 @@ export function FaqSection({ eyebrow, heading, subtitle, items }: FaqSectionProp
         {_items.map((item, idx) => {
           const isOpen = openIndex === idx;
           const num = String(idx + 1).padStart(2, "0");
-          const category = CATEGORIES[idx % CATEGORIES.length];
+          const categories = (d as { categories?: string[] }).categories ?? CATEGORIES;
+          const category = categories[idx % categories.length];
 
           return (
             <motion.div
@@ -160,7 +161,7 @@ export function FaqSection({ eyebrow, heading, subtitle, items }: FaqSectionProp
                           </p>
                           <div className="mt-3.5 flex items-center gap-2 text-sm text-[#c59b4b]/75 font-medium tracking-wide">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#c59b4b] animate-pulse" />
-                            <span>Curated by Suryavana Guest Concierge</span>
+                            <span>{(d as { curatedBy?: string }).curatedBy ?? "Curated by Suryavana Guest Concierge"}</span>
                           </div>
                         </div>
                       </div>
